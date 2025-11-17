@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tələbə Kartları</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-6">
+    <h1 class="text-center text-3xl font-bold mb-8">Tələbə Kartları</h1>
+
+    <div id="cardContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+
+
+    </div>
+    <script>
+        class Student {
+            constructor(ad, il, mobile, city, hobby, photo) {
+                this.name = ad;
+                this.year = il;
+                this.mobile = mobile;
+                this.city = city;
+                this.hobby = hobby;
+                this.photo = photo;
+            }
+        }
+
+
+        const telebe1 = new Student('Aylin', 2006, '+994 50 111 22 33', 'Bakı', 'Futbol', 'https://img.freepik.com/free-photo/young-woman-attend-courses-girl-student-studying-holding-notebooks-showing-thumb-up-approval-recommending-company-standing-blue-background_1258-70145.jpg?semt=ais_hybrid&w=740&q=80'); // qız
+        const telebe2 = new Student('Orxan', 2005, '+994 55 777 88 44', 'Sumqayıt', 'Şahmat', 'https://img.freepik.com/free-photo/school-boy-with-book-park_23-2148199240.jpg?semt=ais_incoming&w=740&q=80'); // oğlan
+        const telebe3 = new Student('Leyla', 2007, '+994 70 123 45 67', 'Gəncə', 'Gitar', 'https://img.freepik.com/free-photo/close-up-portrait-cute-young-woman-holding-textbook-colored-pencils-posing-studio-isolated-pink_176532-9674.jpg?semt=ais_incoming&w=740&q=80'); // qız
+        const telebe4 = new Student('Elvin', 2003, '+994 51 222 33 11', 'Bakı', 'Kitab oxumaq', 'https://as1.ftcdn.net/v2/jpg/08/94/18/56/1000_F_894185679_2ZvyxKySzDZ8axuP2mC96NcL2Kbb188I.jpg'); // oğlan
+        const telebe5 = new Student('Nərmin', 2004, '+994 77 555 77 88', 'Lənkəran', 'Rəsm', 'https://as2.ftcdn.net/v2/jpg/08/98/03/65/1000_F_898036592_rAUdbsgsbYvpEatNO5jpU89ovByQehao.jpg'); // qız
+        const telebe6 = new Student('Murad', 2002, '+994 99 444 22 55', 'Şəki', 'Qaçış', 'https://img.freepik.com/free-photo/young-woman-attend-courses-girl-student-studying-holding-notebooks-showing-thumb-up-approval-recommending-company-standing-blue-background_1258-70145.jpg?semt=ais_hybrid&w=740&q=80'); // qız (şəkil qız olduğuna görə)
+        const telebe7 = new Student('Elnur', 2006, '+994 70 555 44 66', 'Bakı', 'Kod yazmaq', 'https://img.freepik.com/free-photo/school-boy-with-book-park_23-2148199240.jpg?semt=ais_incoming&w=740&q=80'); // oğlan
+        const telebe8 = new Student('Aysel', 2005, '+994 55 333 11 44', 'Quba', 'Piyano', 'https://img.freepik.com/free-photo/close-up-portrait-cute-young-woman-holding-textbook-colored-pencils-posing-studio-isolated-pink_176532-9674.jpg?semt=ais_incoming&w=740&q=80'); // qız
+        const telebe9 = new Student('Rəşad', 2003, '+994 50 999 88 12', 'Sumqayıt', 'Velosiped', 'https://as1.ftcdn.net/v2/jpg/08/94/18/56/1000_F_894185679_2ZvyxKySzDZ8axuP2mC96NcL2Kbb188I.jpg'); // oğlan
+        const telebe10 = new Student('Lala', 2007, '+994 51 111 99 01', 'Bakı', 'Rəqs', 'https://as2.ftcdn.net/v2/jpg/08/98/03/65/1000_F_898036592_rAUdbsgsbYvpEatNO5jpU89ovByQehao.jpg'); // qız
+
+
+        const telebeler = [
+            telebe1, telebe2, telebe3, telebe4, telebe5,
+            telebe6, telebe7, telebe8, telebe9, telebe10
+        ];
+
+        const container = document.getElementById('cardContainer');
+
+        telebeler.forEach(t => {
+            container.innerHTML += `
+        <div class="bg-white rounded-xl shadow p-4">
+            <img src="${t.photo}"
+                class="w-full h-56 object-cover rounded-lg mb-4" />
+
+            <h2 class="font-bold text-lg">${t.name}</h2>
+            <p><span class="font-semibold">Doğum ili:</span> ${t.year}</p>
+            <p><span class="font-semibold">Mobil:</span> ${t.mobile}</p>
+            <p><span class="font-semibold">Şəhər:</span> ${t.city}</p>
+            <p><span class="font-semibold">Hobbi:</span> ${t.hobby}</p>
+        </div>
+    `;
+        });
+
+
+    </script>
+
+</body>
+
+</html>
